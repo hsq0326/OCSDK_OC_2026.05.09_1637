@@ -1,0 +1,30 @@
+# Build outputs
+out/
+*.o
+*.elf
+*.bin
+*.map
+*.log
+
+# SDK tools and libs (large binaries)
+compile_tools/
+libs/
+tools/
+open_tools/
+
+# Temporary / test files
+123456
+123456.pub
+"\357\200\233[A\357\200\233[A"
+"\357\200\233[A\357\200\233[A.pub"
+um_oc_fs_size.d
+um_lte_cat1_oc-*.fwpkg
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.user

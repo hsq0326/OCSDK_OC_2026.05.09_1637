@@ -1,0 +1,681 @@
+/*
+ * Copyright (c) @CompanyNameMagicTag 2023-2023. All rights reserved.
+ * Description:  Link script of rom target
+ * Author: @CompanyNameTag
+ * Create: 2023-02-013
+ */
+
+#include "memory_config.h"
+
+#ifdef ROM_LINK
+#include "los_init_level.h"
+#endif
+
+OUTPUT_ARCH(riscv)
+ENTRY(_start)
+
+#ifdef ROM_LINK
+/* libclang ROM content */
+#define KEEP_SORT_CLANG_TEXT(obj) KEEP(SORT(*libclang_rt.builtins-riscv32.a:obj)(.text* .rodata* .srodata*))
+#define CLANG_ROM_FUN(func) func(adddf3.c.o) func(addsf3.c.o) func(comparedf2.c.o) func(comparesf2.c.o) \
+func(divdf3.c.o) func(divdi3.c.o) func(extendsfdf2.c.o) func(fixdfdi.c.o) func(fixdfsi.c.o) func(fixunsdfdi.c.o) \
+func(fixunsdfsi.c.o) func(floatdidf.c.o) func(floatsidf.c.o) func(floatundidf.c.o) func(floatunsidf.c.o) func(fp_mode.c.o) \
+func(moddi3.c.o) func(muldf3.c.o) func(subdf3.c.o) func(truncdfsf2.c.o) func(udivmoddi4.c.o) func(umoddi3.c.o) func(udivdi3.c.o) \
+func(divsf3.c.o) func(fixsfsi.c.o) func(fixunssfsi.c.o) func(floatunsisf.c.o) func(mulsf3.c.o) \
+
+
+/* share rom drivers content */
+#define KEEP_SORT_ROM_DRIVERS_TEXT(obj) KEEP(SORT(*libshare_rom_drivers.a:obj)(.text .text* .rodata .rodata* .srodata .srodata*))
+#define KEEP_SORT_ROM_DRIVERS_DATA(obj) KEEP(SORT(*libshare_rom_drivers.a:obj)(.data .data* .got .got* .igot .igot* .sdata .sdata*))
+#define KEEP_SORT_ROM_DRIVERS_BSS(obj)  KEEP(SORT(*libshare_rom_drivers.a:obj)(.bss .bss* .sbss .sbss*))
+#define ROM_DRIVERS_COMMON_FUN(func)    func(rtc.c.o*) func(hal_rtc.c.o*) func(soc_mem.c.o*) func(memory_pool.c.o*) \
+func(power_down_pool.c.o*) func(panic_rom.c.o*) func(watchdog.c.o*) func(hal_watchdog.c.o*) func(hal_watchdog_v152.c.o*) \
+func(dma.c.o*) func(dma_porting.c.o*) func(hal_dma.c.o*) func(hal_dma_mem.c.o*) func(hal_dmac_v151.c.o*) func(hal_dmac_v151_regs_op.c.o*) \
+func(ipc.c.o*) func(ipc_mailbox.c.o*) func(hal_ipc_mailboxes.c.o*) func(lpc_cpu.c.o*) func(pm_veto.c.o*)\
+func(los_runstop.S.o*) func(tcxo.c.o*) func(gpio.c.o*) func(gpio_porting.c.o*) func(pinctrl.c.o*) func(pinctrl_porting_cat1.c.o*) \
+func(hal_gpio_v150.c.o*) func(hal_gpio_v150_comm.c.o*) func(hal_gpio_v150_regs_op.c.o*) func(hal_gpio.c.o*) func(hal_pinctrl_cat1.c.o*) \
+func(hal_pinctrl.c.o*) func(hal_pinctrl_v150.c.o*) func(hal_pinctrl_v150_regs_op.c.o*)
+
+/* acore rom drivers content */
+#define KEEP_SORT_ACORE_ROM_DRIVERS_TEXT(obj) KEEP(SORT(*libacore_rom_drivers.a:obj)(.text .text* .rodata .rodata* .srodata .srodata*))
+#define KEEP_SORT_ACORE_ROM_DRIVERS_DATA(obj) KEEP(SORT(*libacore_rom_drivers.a:obj)(.data .data* .got .got* .igot .igot* .sdata .sdata*))
+#define KEEP_SORT_ACORE_ROM_DRIVERS_BSS(obj)  KEEP(SORT(*libacore_rom_drivers.a:obj)(.bss .bss* .sbss .sbss*))
+#define ACORE_ROM_DRIVERS_COMMON_FUN(func)    func(uart.c.o*) func(hal_lp_uart.c.o*) func(hal_lp_uart_regs_op.c.o*) \
+func(hal_uart_v151.c.o*) func(hal_uart_v151_regs_op.c.o*)  func(hal_uart.c.o*) func(lib_cycbuf.c.o*) func(spi.c.o*) func(spi_porting.c.o*) \
+func(hal_spi.c.o*) func(hal_spi_v151.c.o*) func(hal_spi_v151_regs_op.c.o*) func(aes_func.c.o*) func(crypto_ctrl.c.o*) \
+func(snow3g.c.o*) func(zuc_func.c.o*) func(hal_crypto_accelerator.c.o*) func(i2c.c.o*) func(i2c_porting.c.o*) func(hal_i2c.c.o*) \
+func(hal_i2c_v150.c.o*) func(hal_i2c_v150_comm.c.o*) func(hal_i2c_v150_master.c.o*) func(hal_i2c_v150_regs_op.c.o*) func(pwm.c.o*) \
+func(pwm_porting.c.o*) func(hal_pwm.c.o*)  func(hal_pwm_v152.c.o*) func(flash_config_info.c.o*) func(sfc.c.o*) func(sfc_porting.c.o*) func(hal_sfc.c.o*) \
+func(hal_sfc_v150.c.o*) func(hal_sfc_v150_regs_op.c.o*) func(efuse.c.o*) func(efuse_porting.c.o*) func(hal_efuse.c.o*) func(hal_efuse_v152.c.o*) \
+func(hal_efuse_v152_reg_op.c.o*) func(uart_porting.c.o*) func(i2s.c.o*) func(sio_porting.c.o*) func(hal_sio.c.o*) func(hal_sio_v151.c.o*) func(hal_sio_v151_regs_op.c.o*) \
+func(uicc_activation.c.o*) func(uicc_atr.c.o*) func(uicc_fifo.c.o*) func(uicc_hardware.c.o*) func(uicc_pps.c.o*) func(uicc_protocol_t0_lower.c.o*) func(uicc_protocol_t0_upper.c.o*) \
+func(uicc_protocol.c.o*) func(uicc.c.o*) func(hal_uicc.c.o*) func(uicc_log.c.o*)
+#endif
+
+#define KEEP_SORT_TEXT(lib) KEEP(SORT(lib)(.text .text* .rodata .rodata* .srodata .srodata*))
+#define KEEP_SORT_DATA(lib) KEEP(SORT(lib)(.data .data* .sdata .sdata*))
+#define KEEP_SORT_BSS(lib) KEEP(SORT(lib)(.bss .bss* .sbss .sbss* COMMON))
+
+#define SORT_TEXT(lib) SORT(lib)(.text .text* .rodata .rodata* .srodata .srodata*)
+#define SORT_DATA(lib) SORT(lib)(.data .data* .sdata .sdata*)
+#define SORT_BSS(lib) SORT(lib)(.bss .bss* .sbss .sbss*)
+
+#define KEEP_TEXT(lib) KEEP(lib(.text .text* .rodata .rodata* .srodata .srodata*))
+#define KEEP_DATA(lib) KEEP(lib(.data .data* .sdata .sdata*))
+#define KEEP_BSS(lib) KEEP(lib(.bss .bss* .sbss .sbss*))
+
+#define SORT_RAM_MAC_DL_TEXT(obj) SORT(*libmac_dl.a:obj)(.text .text* .rodata .rodata* .srodata .srodata*)
+#define SORT_RAM_RLC_DL_TEXT(obj) SORT(*librlc_dl.a:obj)(.text .text* .rodata .rodata* .srodata .srodata*)
+#define RAM_MAC_DL_FUN(func)    func(mac_dl_decoder.c.o*) func(mac_dl_timer.c.o*)
+#define RAM_RLC_DL_FUN(func)    func(rlc_dl_am_operations.c.o*) func(rlc_dl_um_operations.c.o*) \
+                                func(rlc_dl_decoder.c.o*) func(rlc_dl_queue_mgmt.c.o*)
+#ifdef ROM_LINK
+#define ROM_CHECK_OFFSET 0x80
+#endif
+
+#ifdef MULTI_LINK
+#define MULTI_CHECK_OFFSET 0x4
+#endif
+/* FLASH sector size is 4K */
+/* make this table consistent with the configuration given by the security core */
+MEMORY
+{
+    APP_ROM                     : ORIGIN = APP_ROM_START,               LENGTH = APP_ROM_LENGTH
+    SHARE_ROM                   : ORIGIN = SHARE_ROM_START,             LENGTH = SHARE_ROM_LENGTH
+    DTCM_ROM                    : ORIGIN = APP_DTCM_ROM_ORIGIN,         LENGTH = APP_DTCM_ROM_LENGTH
+    DTCM                        : ORIGIN = APP_DTCM_ORIGIN,             LENGTH = APP_DTCM_LENGTH
+    PATCH                       : ORIGIN = APP_PATCH_REGION_ORIGIN,     LENGTH = PATCH_REGION_LENGTH
+    LPC_SEC                     : ORIGIN = PRESERVED_REGION_ORIGIN,     LENGTH = PRESERVED_REGION_LENGTH
+    CUS_DTCM                    : ORIGIN = APP_CUSTOM_DTCM_ORIGIN,      LENGTH = APP_CUSTOM_DTCM_LENGTH
+    ITCM                        : ORIGIN = APP_ITCM_ORIGIN,             LENGTH = APP_ITCM_LENGTH
+    FLASH_STARTUP               : ORIGIN = APP_PROGRAM_ORIGIN,          LENGTH = PROGRAM_STARTUP_LENGTH
+    FLASH_PROGRAM               : ORIGIN = APP_PROGRAM_ORIGIN + PROGRAM_STARTUP_LENGTH, LENGTH = APP_PROGRAM_LENGTH - PROGRAM_STARTUP_LENGTH
+#ifdef SUPPORT_APP_PROGRAM_A
+    FLASH_PROGRAM_A             : ORIGIN = APP_PROGRAM_A_START,         LENGTH = APP_PROGRAM_A_LENGTH
+    DTCM_A                      : ORIGIN = APP_DTCM_A_START,            LENGTH = APP_DTCM_A_LENGTH
+#endif
+    APP_STACK_HW_RAM            : ORIGIN = APP_USER_STACK_BASEADDR,     LENGTH = APP_HW_STACK_LENGTH
+    APP_HW_BSS_RAM              : ORIGIN = APP_HW_BSS_BASEADDR,         LENGTH = APP_HW_BSS_LENGTH
+    APP_HW_RAM                  : ORIGIN = APP_HW_RAM_HEAP_START,       LENGTH = APP_HW_HEAP_LENGTH
+    APP_SHARE_BSS_RAM           : ORIGIN = APP_SHARE_RAM_BSS_START,     LENGTH = APP_SHARE_RAM_BSS_LENGTH
+    APP_SHARE_RAM               : ORIGIN = SHARE_RAM_HEAP_START,         LENGTH = SHARE_RAM_HEAP_LENGTH
+}
+
+SECTIONS
+{
+    /* Vectors */
+    . = 0;
+    __CODE_START__ = ORIGIN(FLASH_STARTUP);
+    startup :
+    {
+        KEEP (*(.text.entry))
+        . = ALIGN(8);
+    } > FLASH_STARTUP
+
+    .version_str (0x489510):
+    {
+        KEEP(*(.flash_chip_type))
+        . = ALIGN(8);
+        KEEP (*(.flash_version))
+        . = ALIGN(8);
+    } > FLASH_STARTUP
+
+    /* liteos compat linux initcall sections */
+    .initcall.init : ALIGN(8) {
+        __initcall0_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall0.init)))
+        __initcall0_end = ABSOLUTE(.);
+
+        __initcall1_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall1.init)))
+        __initcall1_end = ABSOLUTE(.);
+
+        __initcall2_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall2.init)))
+        __initcall2_end = ABSOLUTE(.);
+
+        __initcall3_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall3.init)))
+        __initcall3_end = ABSOLUTE(.);
+
+        __initcall4_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall4.init)))
+        __initcall4_end = ABSOLUTE(.);
+
+        __initcall5_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall5.init)))
+        __initcall5_end = ABSOLUTE(.);
+
+        __initcall6_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall6.init)))
+        __initcall6_end = ABSOLUTE(.);
+
+        __initcall7_start = ABSOLUTE(.);
+        KEEP(*(SORT (.initcall7.init)))
+        __initcall7_end = ABSOLUTE(.);
+    } > FLASH_STARTUP
+}
+
+SECTIONS
+{
+#ifndef ROM_LINK
+    INCLUDE ROM_MAP
+#else
+    .shared_rom_text (SHARE_ROM_START):
+    {
+        . = ALIGN(8);
+        __shared_rom_text_begin__ = . ;
+
+        KEEP(*(.rom_version))
+
+        /* os base rom code */
+        KEEP(*libbase.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libinit.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libinterrupt.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libriscv.a:*.o* (EXCLUDE_FILE(*pmp.c.o*) .text* EXCLUDE_FILE(*pmp.c.o*) .rodata* EXCLUDE_FILE(*pmp.c.o*) .srodata*))
+        KEEP(*libtargets.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libcpup.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        /* os cmsis code */
+        KEEP(*libcmsis_kernel.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libcmsis_user.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        /* musl rom code */
+        KEEP(*libc.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libposix.a:*.o* (EXCLUDE_FILE(*semaphore.o) .text* EXCLUDE_FILE(*semaphore.o) .rodata* EXCLUDE_FILE(*semaphore.o) .srodata*))
+
+        /* sec rom code */
+        KEEP(*libcsysdeps.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*libsec.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        CLANG_ROM_FUN(KEEP_SORT_CLANG_TEXT)
+
+        /* drivers rom text */
+        ROM_DRIVERS_COMMON_FUN(KEEP_SORT_ROM_DRIVERS_TEXT)
+
+        /* osal interrupt text */
+        KEEP(*librom_osal.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        /* riscv common text */
+        KEEP(*librsicv_common.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        /* rohc text */
+        KEEP(*librom_util.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+        KEEP(*librohc.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        . = ALIGN(8);
+        __shared_rom_text_end__ = . ;
+    } > SHARE_ROM
+
+    .acore_rom_text (APP_ROM_START):
+    {
+        . = ALIGN(8);
+        __acore_rom_text_begin__ = . ;
+        /* security code */
+        KEEP(*librom_security.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        /* acore drivers rom text */
+        ACORE_ROM_DRIVERS_COMMON_FUN(KEEP_SORT_ACORE_ROM_DRIVERS_TEXT)
+
+        /* libwplasn1.a rom text */
+        KEEP(*libwplasn1.a:*.o* (.text .text* .rodata .rodata* .srodata .srodata*))
+
+        . = ALIGN(8);
+        __acore_rom_text_end__ = . ;
+    } > APP_ROM
+
+    .shared_rom_data ():
+    {
+        . = ALIGN(8);
+        FILL(0xFF)
+        __shared_rom_data_load__ = LOADADDR(.shared_rom_data);
+        __shared_rom_data_begin__ = . ;
+
+        SYSINIT_CALLS
+
+        /* os base rom data */
+        KEEP(*libbase.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libinit.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libinterrupt.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libriscv.a:*.o* (EXCLUDE_FILE(*pmp.c.o*) .data* .got .got* .igot .igot* EXCLUDE_FILE(*pmp.c.o*) .sdata*))
+        KEEP(*libtargets.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libcpup.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+
+        /* os cmsis data */
+        KEEP(*libcmsis_kernel.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libcmsis_user.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+
+        /* musl rom data */
+        KEEP(*libc.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libposix.a:*.o* (EXCLUDE_FILE(*semaphore.o) .data .data* .got .got* .igot .igot* .sdata .sdata*))
+
+        /* sec rom data */
+        KEEP(*libsec.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        KEEP(*libcsysdeps.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+
+        /* drivers rom data */
+        ROM_DRIVERS_COMMON_FUN(KEEP_SORT_ROM_DRIVERS_DATA)
+
+        /* rohc data */
+        KEEP(*librohc.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+
+        *(.got)
+        *(.got*)
+        *(.igot)
+        *(.igot*)
+
+        . = ALIGN(8);
+        __shared_rom_data_end__ = . ;
+    } > DTCM_ROM AT > SHARE_ROM
+#endif
+    __shared_rom_data_size__ = __shared_rom_data_end__ - __shared_rom_data_begin__;
+#ifdef ROM_LINK
+    .shared_rom_bss (NOLOAD):
+    {
+        . = ALIGN(8);
+        __shared_rom_bss_begin__ = . ;
+        /* os base rom bss */
+        KEEP(*libbase.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libinit.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libinterrupt.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libriscv.a:*.o* (EXCLUDE_FILE(*pmp.c.o*) .bss* EXCLUDE_FILE(*pmp.c.o*) .sbss*))
+        KEEP(*libtargets.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libcpup.a:*.o* (.bss .bss* .sbss .sbss*))
+
+        /* os cmsis bss */
+        KEEP(*libcmsis_kernel.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libcmsis_user.a:*.o* (.bss .bss* .sbss .sbss*))
+
+        /* musl rom bss */
+        KEEP(*libc.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libposix.a:*.o* (EXCLUDE_FILE(*semaphore.o) .bss .bss* .sbss .sbss*))
+
+        /* sec rom bss */
+        KEEP(*libsec.a:*.o* (.bss .bss* .sbss .sbss*))
+        KEEP(*libcsysdeps.a:*.o* (.bss .bss* .sbss .sbss*))
+
+        /* drivers rom bss */
+        ROM_DRIVERS_COMMON_FUN(KEEP_SORT_ROM_DRIVERS_BSS)
+
+        /* rohc bss */
+        KEEP(*librohc.a:*.o* (.bss .bss* .sbss .sbss*))
+
+        . = ALIGN(8);
+        __shared_rom_bss_end__ = . ;
+    } > DTCM_ROM
+
+    .acore_rom_data ():
+    {
+        . = ALIGN(8);
+        FILL(0xFF)
+        __acore_rom_data_load__ = LOADADDR(.acore_rom_data);
+        __acore_rom_data_begin__ = . ;
+
+        /* security code */
+        KEEP(*librom_security.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+
+        /* acore drivers rom data */
+        ACORE_ROM_DRIVERS_COMMON_FUN(KEEP_SORT_ACORE_ROM_DRIVERS_DATA)
+
+        /* libwplasn1.a rom data */
+        KEEP(*libwplasn1.a:*.o* (.data .data* .got .got* .igot .igot* .sdata .sdata*))
+        . = ALIGN(8);
+        __acore_rom_data_end__ = . ;
+    } > DTCM_ROM AT > APP_ROM
+#endif
+    __acore_rom_data_size__ = __acore_rom_data_end__ - __acore_rom_data_begin__;
+#ifdef ROM_LINK
+    .acore_rom_bss (NOLOAD):
+    {
+        . = ALIGN(8);
+        __acore_rom_bss_begin__ = . ;
+
+        /* security bss */
+        KEEP(*librom_security.a:*.o* (.bss .bss* .sbss .sbss*))
+
+        /* acore drivers rom bss */
+        ACORE_ROM_DRIVERS_COMMON_FUN(KEEP_SORT_ACORE_ROM_DRIVERS_BSS)
+
+        /* libwplasn1.a rom bss */
+        KEEP(*libwplasn1.a:*.o* (.bss .bss* .sbss .sbss*))
+
+        . = ALIGN(8);
+        __acore_rom_bss_end__ = . ;
+    } > DTCM_ROM
+#endif
+    .patch_text (NOLOAD):
+    {
+        . = ALIGN(8);
+        KEEP(*(.patch_text))
+    } > PATCH
+    ,app_func_map_rodata :
+    {
+        . = ALIGN(8);
+        *(.rodata.global_app_func_map)
+    } > FLASH_PROGRAM
+    .lpc_ramtext :
+    {
+        . = ALIGN(8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        __lpc_ramtext_load__ = LOADADDR(.lpc_ramtext);
+        __lpc_ramtext_begin__ = .;
+        *(.lpc_ram_text)
+        . = ALIGN(8);
+        __lpc_ramtext_end__ = ORIGIN(LPC_SEC) + LENGTH(LPC_SEC);
+    } > LPC_SEC AT > FLASH_PROGRAM
+    __lpc_ramtext_size__ = __lpc_ramtext_end__ - __lpc_ramtext_begin__;
+
+    .plt_ramtext :
+    {
+        /* Main code */
+        . = ALIGN(8);
+#ifdef ROM_CHECK
+        . += ROM_CHECK_OFFSET;
+#endif
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        __ramtext_load__ = LOADADDR(.plt_ramtext);
+        __ramtext_begin__ = .;
+
+        /* LiteOS code */
+        *kernel/osal*.a:*.o* (.text.osal_kmalloc)
+        *kernel/osal*.a:*.o* (.text.osal_kzalloc)
+        *kernel/osal*.a:*.o* (.text.osal_kfree)
+        *kernel/osal*.a:*.o* (.text.osal_vmalloc)
+        *kernel/osal*.a:*.o* (.text.osal_vzalloc)
+        *kernel/osal*.a:*.o* (.text.osal_vfree)
+        *kernel/osal*.a:*.o* (.text.osal_msg_queue_create)
+        *kernel/osal*.a:*.o* (.text.osal_msg_queue_write_copy)
+        *kernel/osal*.a:*.o* (.text.osal_msg_queue_read_copy)
+        *kernel/osal*.a:*.o* (.text.osal_kthread_lock)
+        *kernel/osal*.a:*.o* (.text.osal_kthread_unlock)
+
+        /* Drivers */
+        *sfc*.a:*.o* (.text.sfc_port_set_sfc_end_addr)
+
+        /* Libs */
+        *libm.a:*.o* (.text.exp2)
+        *libm.a:*.o* (.text.ldexp)
+
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_create)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_set_task_to_notify)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_flush)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_send_helper)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_send)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_receive_processor)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_group_receive_processor)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_destory)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_group_destory)
+        *libnqueue.a:*.o* (.text.ndynamic_task_queue_message_flush_handle)
+        *libnqueue.a:*.o* (.rodata.str1.1)
+
+        SORT(*)(.itcm.text)
+
+        /* A core data txrx */
+        *(.usb_critical.text)
+
+        *(.l2_critical.text)
+        RAM_MAC_DL_FUN(SORT_RAM_MAC_DL_TEXT)
+        RAM_RLC_DL_FUN(SORT_RAM_RLC_DL_TEXT)
+
+        . = ALIGN(8);
+    }  > ITCM AT > FLASH_PROGRAM
+
+}
+__ramtext_end__ = .;
+__ramtext_size__ = __ramtext_end__ - __ramtext_begin__;
+
+#ifdef SUPPORT_APP_PROGRAM_A
+SECTIONS
+{
+ /* Code and const data */
+    .customer_app_text :
+    {
+        FILL(0xFF)
+        . = ALIGN(8);
+        __customer_app_text_begin_ = .;
+        *libcustomer_app.a:*.o*(.rodata.global_customer_app_map)
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_CUSTOMER_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        KEEP(*libcustomer_app.a:*.o*(.text .text* .rodata .rodata*))
+        __customer_app_text_end_ = .;
+        . = ALIGN(8);
+    } > FLASH_PROGRAM_A
+    /* Initialised data */
+    .customer_app_data :
+    {
+        __customer_app_data_load__ = LOADADDR(.customer_app_data);
+        . = ALIGN(8);
+        FILL(0xFF)
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_CUSTOMER_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        __customer_app_data_begin__ = .;
+        KEEP(*libcustomer_app.a:*.o*(.data .data* .sdata .sdata*))
+        . = ALIGN(8);
+        __customer_app_data_end__ = .;
+    } > DTCM_A AT > FLASH_PROGRAM_A
+    __customer_app_data_size__ = __customer_app_data_end__ - __customer_app_data_begin__;
+    /* Uninitialised data */
+    .customer_app_bss (NOLOAD) :
+    {
+        . = ALIGN(8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_CUSTOMER_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        __customer_app_bss_begin__ = .;
+        KEEP(*libcustomer_app.a:*.o*(.bss .bss* .sbss .sbss*))
+        . = ALIGN(8);
+        __customer_app_bss_end__ = . ;
+    } > DTCM_A
+    __customer_app_bss_size__ = __customer_app_bss_end__ - __customer_app_bss_begin__;
+}
+#endif
+
+SECTIONS
+{
+    /* Code and const data */
+    .text :
+    {
+        FILL(0xFF)
+        . = ALIGN(8);
+#ifdef ROM_CHECK
+        . += ROM_CHECK_OFFSET;
+#endif
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        __flash_text_begin_ = .;
+        *(.text)
+        *(.text*)
+        . = ALIGN(4);
+        *(.flashtext)
+        *(.flashtext*)
+        *(.rodata)
+        *(.rodata*)
+#ifdef SUPPORT_XTS
+       . = ALIGN(4);
+       __zinitcall_bsp_start = .;
+          KEEP(*(SORT(.zinitcall.bsp*)))
+       __zinitcall_bsp_end = .;
+
+       __zinitcall_device_start = .;
+       KEEP(*(SORT(.zinitcall.device*)))
+       __zinitcall_device_end = .;
+
+       __zinitcall_core_start = .;
+       KEEP(*(SORT(.zinitcall.core*)))
+       __zinitcall_core_end = .;
+
+       __zinitcall_sys_service_start = .;
+       KEEP(*(SORT(.zinitcall.sys.service*)))
+       __zinitcall_sys_service_end = .;
+
+       __zinitcall_sys_feature_start = .;
+       KEEP(*(SORT(.zinitcall.sys.feature*)))
+       __zinitcall_sys_feature_end = .;
+
+       __zinitcall_run_start = .;
+       KEEP(*(SORT(.zinitcall.run*)))
+       __zinitcall_run_end = .;
+
+       __zinitcall_app_service_start = .;
+       KEEP(*(SORT(.zinitcall.app.service*)))
+       __zinitcall_app_service_end = .;
+
+       __zinitcall_app_feature_start = .;
+       KEEP(*(SORT(.zinitcall.app.feature*)))
+       __zinitcall_app_feature_end = .;
+
+       __zinitcall_test_start = .;
+       KEEP(*(SORT(.zinitcall.test*)))
+       __zinitcall_test_end = .;
+
+       __zinitcall_exit_start = .;
+       KEEP(*(SORT(.zinitcall.exit*)))
+       __zinitcall_exit_end = .;
+       . = ALIGN(4);
+#endif
+        KEEP (*(.gdb_debug))
+        __flash_text_end_ = .;
+        . = ALIGN(8);
+    } > FLASH_PROGRAM
+
+    g_ram_begin = ORIGIN(DTCM);
+    g_ram_size = LENGTH(DTCM);
+    /* Initialised data */
+    .data (__lpc_ramtext_end__):
+    {
+        __data_load__ = LOADADDR(.data);
+        . = ALIGN(8);
+        FILL(0xFF)
+#ifdef ROM_CHECK
+        . += ROM_CHECK_OFFSET;
+#endif
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        __data_begin__ = .;
+        *(.data)
+        *(.data*)
+        _gp_ = . + 0x800;
+        *(.sdata)
+        *(.sdata*)
+        . = ALIGN(8);
+        *(SORT_BY_NAME(.liteos.table.*))
+        __data_end__ = .;
+        . = ALIGN(4);
+        __reboot_retention_begin__ = .;
+        *(.reboot_retention)
+        __reboot_retention_end__ = .;
+    } > DTCM AT > FLASH_PROGRAM
+    __data_size__ = __data_end__ - __data_begin__;
+
+    /* Uninitialised data */
+    .bss  (NOLOAD) :
+    {
+        . = ALIGN(4);
+#ifdef ROM_CHECK
+        . += ROM_CHECK_OFFSET;
+#endif
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        PROVIDE (__int_stack_start = .);
+        *(.int_stack);
+        . = ALIGN(0x4);
+        PROVIDE (__int_stack_end = .);
+        . = ALIGN(8);
+        __bss_begin__ = .;
+        *(.bss)
+        *(.bss*)
+        *(.sbss)
+        *(.sbss*)
+        *(COMMON)
+        . = ALIGN(8);
+        __bss_end__ = . ;
+    } > DTCM
+    __bss_size__ = __bss_end__ - __bss_begin__;
+
+    __global_pointer$ = MIN(__shared_rom_bss_begin__ + 0x800,
+                        MAX(__shared_rom_bss_begin__ + 0x800, __shared_rom_data_end__ - 0x800));
+
+    /* The internal heap uses whatever RAM space remains and so must be the last section for SRAM in the linker script. */
+    .heap (NOLOAD):
+    {
+        . = ALIGN(8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        g_intheap_begin = ABSOLUTE(.);
+        g_intheap_size = (ORIGIN(DTCM) + LENGTH(DTCM)) - g_intheap_begin;
+    } > DTCM
+
+    .app_share_bss (NOLOAD):
+    {
+        . = ALIGN(8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        *(.share_ram_bss)
+        . = ALIGN(8);
+    } > APP_SHARE_BSS_RAM
+
+    .app_share_heap (NOLOAD):
+    {
+        . = ALIGN(8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        g_int_shareheap_begin = ABSOLUTE(.);
+        g_int_shareheap_size = (ORIGIN(APP_SHARE_RAM) + LENGTH(APP_SHARE_RAM)) - g_int_shareheap_begin;
+    } > APP_SHARE_RAM
+
+    .app_hw_bss (NOLOAD):
+    {
+        . = ALIGN(0x8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+         __hw_down_ram_begin__ = .;
+        *(.hw_down_ram_bss)
+        . = ALIGN(0x4);
+        __hw_down_ram_end__ = .;
+    } > APP_HW_BSS_RAM
+
+    .app_hw_heap (NOLOAD):
+    {
+        . = ALIGN(8);
+#if defined(MULTI_LINK) && defined(MULTI_CHECK_APP)
+        . += MULTI_CHECK_OFFSET;
+#endif
+        g_int_hwheap_begin = ABSOLUTE(.);
+        g_int_hwheap_size = (ORIGIN(APP_HW_RAM) + LENGTH(APP_HW_RAM)) - g_int_hwheap_begin;
+    } > APP_HW_RAM
+
+    .stacks (NOLOAD): ALIGN(16)
+    {
+        g_system_stack_begin = .;
+        . += APP_USER_STACK_LEN;
+        . = ALIGN(16);
+        __stack_top__ = .;
+        . += APP_IRQ_STACK_LEN;
+        . = ALIGN(16);
+        __irq_stack_top__ = .;
+        __irq_stack_top = .;
+        . += APP_EXCP_STACK_LEN;
+        . = ALIGN(16);
+        __excp_stack_top__ = .;
+        __exc_stack_top = .;
+        . += APP_NMI_STACK_LEN;
+        . = ALIGN(16);
+        __nmi_stack_top__ = .;
+        __nmi_stack_top = .;
+        g_system_stack_end = .;
+    } > APP_STACK_HW_RAM
+    g_system_stack_size = g_system_stack_end - g_system_stack_begin;
+    g_stack_system = g_system_stack_size;
+}

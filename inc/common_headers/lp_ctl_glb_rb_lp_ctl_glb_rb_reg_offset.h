@@ -1,0 +1,133 @@
+/*
+ * Copyright (c) CompanyNameMagicTag 2024-2024. All rights reserved.
+ * File name     :  lp_ctl_glb_rb_reg_offset.h
+ * Project line  :
+ * Department    :
+ * Author        :  SoC
+ * Version       :  1.0
+ * Date          :
+ * Description   :  The description of xxx project
+ * Others        :  Generated automatically by nManager V5.1
+ * History       :  SoC 2024/04/15 Create file
+ */
+
+#ifndef __LP_CTL_GLB_RB_REG_OFFSET_H__
+#define __LP_CTL_GLB_RB_REG_OFFSET_H__
+
+/* LP_CTL_GLB_RB Base address of Module's Register */
+#define LP_CTL_GLB_RB_BASE                       (0x30067000)
+
+/******************************************************************************/
+/*                      LP_CTL_GLB_RB Registers' Definitions                            */
+/******************************************************************************/
+
+#define LP_CTL_GLB_RB_LP_CTL_GLB_ID_REG      (LP_CTL_GLB_RB_BASE + 0x0)   /* LP_CTL_GLBID寄存器 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_GP_REG1_REG (LP_CTL_GLB_RB_BASE + 0x4)   /* 通用寄存器 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_GP_REG2_REG (LP_CTL_GLB_RB_BASE + 0x8)   /* 通用寄存器 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_GP_REG3_REG (LP_CTL_GLB_RB_BASE + 0xC)   /* 通用寄存器 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_GP_REG4_REG (LP_CTL_GLB_RB_BASE + 0x10)  /* 通用寄存器 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_0_REG       (LP_CTL_GLB_RB_BASE + 0x20)  /* LP_CTL_GLB_0 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_1_REG       (LP_CTL_GLB_RB_BASE + 0x24)  /* LP_CTL_GLB_1 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_2_REG       (LP_CTL_GLB_RB_BASE + 0x28)  /* LP_CTL_GLB_2 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_3_REG       (LP_CTL_GLB_RB_BASE + 0x2C)  /* LP_CTL_GLB_3 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_4_REG       (LP_CTL_GLB_RB_BASE + 0x30)  /* LP_CTL_GLB_4 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_5_REG       (LP_CTL_GLB_RB_BASE + 0x34)  /* LP_CTL_GLB_5 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_6_REG       (LP_CTL_GLB_RB_BASE + 0x38)  /* LP_CTL_GLB_6 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_7_REG       (LP_CTL_GLB_RB_BASE + 0x3C)  /* LP_CTL_GLB_7 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_8_REG       (LP_CTL_GLB_RB_BASE + 0x40)  /* LP_CTL_GLB_8 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_9_REG       (LP_CTL_GLB_RB_BASE + 0x44)  /* LP_CTL_GLB_9 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_10_REG      (LP_CTL_GLB_RB_BASE + 0x48)  /* LP_CTL_GLB_10 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_11_REG      (LP_CTL_GLB_RB_BASE + 0x4C)  /* LP_CTL_GLB_11 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_12_REG      (LP_CTL_GLB_RB_BASE + 0x50)  /* LP_CTL_GLB_12 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_13_REG      (LP_CTL_GLB_RB_BASE + 0x54)  /* LP_CTL_GLB_13 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_14_REG      (LP_CTL_GLB_RB_BASE + 0x58)  /* LP_CTL_GLB_14 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_15_REG      (LP_CTL_GLB_RB_BASE + 0x5C)  /* LP_CTL_GLB_15 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_16_REG      (LP_CTL_GLB_RB_BASE + 0x60)  /* LP_CTL_GLB_16 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_17_REG      (LP_CTL_GLB_RB_BASE + 0x64)  /* LP_CTL_GLB_17 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_18_REG      (LP_CTL_GLB_RB_BASE + 0x68)  /* LP_CTL_GLB_18 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_19_REG      (LP_CTL_GLB_RB_BASE + 0x6C)  /* LP_CTL_GLB_19 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_20_REG      (LP_CTL_GLB_RB_BASE + 0x70)  /* LP_CTL_GLB_20 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_21_REG      (LP_CTL_GLB_RB_BASE + 0x74)  /* LP_CTL_GLB_21 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_22_REG      (LP_CTL_GLB_RB_BASE + 0x78)  /* LP_CTL_GLB_22 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_23_REG      (LP_CTL_GLB_RB_BASE + 0x7C)  /* LP_CTL_GLB_23 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_24_REG      (LP_CTL_GLB_RB_BASE + 0x80)  /* LP_CTL_GLB_24 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_25_REG      (LP_CTL_GLB_RB_BASE + 0x84)  /* LP_CTL_GLB_25 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_26_REG      (LP_CTL_GLB_RB_BASE + 0x88)  /* LP_CTL_GLB_26 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_27_REG      (LP_CTL_GLB_RB_BASE + 0x8C)  /* LP_CTL_GLB_27 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_28_REG      (LP_CTL_GLB_RB_BASE + 0x90)  /* LP_CTL_GLB_28 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_29_REG      (LP_CTL_GLB_RB_BASE + 0x94)  /* LP_CTL_GLB_29 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_30_REG      (LP_CTL_GLB_RB_BASE + 0x98)  /* LP_CTL_GLB_30 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_31_REG      (LP_CTL_GLB_RB_BASE + 0x9C)  /* LP_CTL_GLB_31 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_32_REG      (LP_CTL_GLB_RB_BASE + 0xA0)  /* LP_CTL_GLB_32 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_33_REG      (LP_CTL_GLB_RB_BASE + 0xA4)  /* LP_CTL_GLB_33 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_34_REG      (LP_CTL_GLB_RB_BASE + 0xA8)  /* LP_CTL_GLB_34 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_35_REG      (LP_CTL_GLB_RB_BASE + 0xAC)  /* LP_CTL_GLB_35 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_36_REG      (LP_CTL_GLB_RB_BASE + 0xB0)  /* LP_CTL_GLB_36 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_37_REG      (LP_CTL_GLB_RB_BASE + 0xB4)  /* LP_CTL_GLB_37 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_38_REG      (LP_CTL_GLB_RB_BASE + 0xB8)  /* LP_CTL_GLB_38 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_39_REG      (LP_CTL_GLB_RB_BASE + 0xBC)  /* LP_CTL_GLB_39 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_40_REG      (LP_CTL_GLB_RB_BASE + 0xC0)  /* LP_CTL_GLB_40 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_41_REG      (LP_CTL_GLB_RB_BASE + 0xC4)  /* LP_CTL_GLB_41 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_42_REG      (LP_CTL_GLB_RB_BASE + 0xC8)  /* LP_CTL_GLB_42 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_43_REG      (LP_CTL_GLB_RB_BASE + 0xCC)  /* LP_CTL_GLB_43 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_44_REG      (LP_CTL_GLB_RB_BASE + 0xD0)  /* LP_CTL_GLB_44 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_45_REG      (LP_CTL_GLB_RB_BASE + 0xD4)  /* LP_CTL_GLB_45 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_46_REG      (LP_CTL_GLB_RB_BASE + 0xD8)  /* LP_CTL_GLB_46 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_47_REG      (LP_CTL_GLB_RB_BASE + 0xDC)  /* LP_CTL_GLB_47 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_48_REG      (LP_CTL_GLB_RB_BASE + 0xE0)  /* LP_CTL_GLB_48 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_49_REG      (LP_CTL_GLB_RB_BASE + 0xE4)  /* LP_CTL_GLB_49 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_50_REG      (LP_CTL_GLB_RB_BASE + 0xE8)  /* LP_CTL_GLB_50 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_51_REG      (LP_CTL_GLB_RB_BASE + 0xEC)  /* LP_CTL_GLB_51 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_52_REG      (LP_CTL_GLB_RB_BASE + 0xF0)  /* LP_CTL_GLB_52 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_53_REG      (LP_CTL_GLB_RB_BASE + 0xF4)  /* LP_CTL_GLB_53 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_54_REG      (LP_CTL_GLB_RB_BASE + 0xF8)  /* LP_CTL_GLB_54 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_55_REG      (LP_CTL_GLB_RB_BASE + 0xFC)  /* LP_CTL_GLB_55 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_56_REG      (LP_CTL_GLB_RB_BASE + 0x100) /* LP_CTL_GLB_56 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_57_REG      (LP_CTL_GLB_RB_BASE + 0x104) /* LP_CTL_GLB_57 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_58_REG      (LP_CTL_GLB_RB_BASE + 0x108) /* LP_CTL_GLB_58 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_59_REG      (LP_CTL_GLB_RB_BASE + 0x10C) /* LP_CTL_GLB_59 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_60_REG      (LP_CTL_GLB_RB_BASE + 0x110) /* LP_CTL_GLB_60 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_61_REG      (LP_CTL_GLB_RB_BASE + 0x114) /* LP_CTL_GLB_61 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_62_REG      (LP_CTL_GLB_RB_BASE + 0x118) /* LP_CTL_GLB_62 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_63_REG      (LP_CTL_GLB_RB_BASE + 0x11C) /* LP_CTL_GLB_63 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_64_REG      (LP_CTL_GLB_RB_BASE + 0x120) /* LP_CTL_GLB_64 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_65_REG      (LP_CTL_GLB_RB_BASE + 0x124) /* LP_CTL_GLB_65 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_66_REG      (LP_CTL_GLB_RB_BASE + 0x128) /* LP_CTL_GLB_66 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_67_REG      (LP_CTL_GLB_RB_BASE + 0x12C) /* LP_CTL_GLB_67 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_68_REG      (LP_CTL_GLB_RB_BASE + 0x130) /* LP_CTL_GLB_68 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_69_REG      (LP_CTL_GLB_RB_BASE + 0x134) /* LP_CTL_GLB_69 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_70_REG      (LP_CTL_GLB_RB_BASE + 0x138) /* LP_CTL_GLB_70 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_71_REG      (LP_CTL_GLB_RB_BASE + 0x13C) /* LP_CTL_GLB_71 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_72_REG      (LP_CTL_GLB_RB_BASE + 0x140) /* LP_CTL_GLB_72 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_73_REG      (LP_CTL_GLB_RB_BASE + 0x144) /* LP_CTL_GLB_73 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_74_REG      (LP_CTL_GLB_RB_BASE + 0x148) /* LP_CTL_GLB_74 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_75_REG      (LP_CTL_GLB_RB_BASE + 0x14C) /* LP_CTL_GLB_75 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_76_REG      (LP_CTL_GLB_RB_BASE + 0x150) /* LP_CTL_GLB_76 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_77_REG      (LP_CTL_GLB_RB_BASE + 0x154) /* LP_CTL_GLB_77 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_78_REG      (LP_CTL_GLB_RB_BASE + 0x158) /* LP_CTL_GLB_78 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_79_REG      (LP_CTL_GLB_RB_BASE + 0x15C) /* LP_CTL_GLB_79 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_80_REG      (LP_CTL_GLB_RB_BASE + 0x160) /* LP_CTL_GLB_80 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_81_REG      (LP_CTL_GLB_RB_BASE + 0x164) /* LP_CTL_GLB_81 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_82_REG      (LP_CTL_GLB_RB_BASE + 0x168) /* LP_CTL_GLB_82 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_83_REG      (LP_CTL_GLB_RB_BASE + 0x16C) /* LP_CTL_GLB_83 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_84_REG      (LP_CTL_GLB_RB_BASE + 0x170) /* LP_CTL_GLB_84 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_85_REG      (LP_CTL_GLB_RB_BASE + 0x174) /* LP_CTL_GLB_85 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_86_REG      (LP_CTL_GLB_RB_BASE + 0x178) /* LP_CTL_GLB_86 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_87_REG      (LP_CTL_GLB_RB_BASE + 0x17C) /* LP_CTL_GLB_87 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_88_REG      (LP_CTL_GLB_RB_BASE + 0x180) /* LP_CTL_GLB_88 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_89_REG      (LP_CTL_GLB_RB_BASE + 0x184) /* LP_CTL_GLB_89 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_90_REG      (LP_CTL_GLB_RB_BASE + 0x188) /* LP_CTL_GLB_90 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_91_REG      (LP_CTL_GLB_RB_BASE + 0x18C) /* LP_CTL_GLB_91 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_92_REG      (LP_CTL_GLB_RB_BASE + 0x190) /* LP_CTL_GLB_92 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_93_REG      (LP_CTL_GLB_RB_BASE + 0x194) /* LP_CTL_GLB_93 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_94_REG      (LP_CTL_GLB_RB_BASE + 0x198) /* LP_CTL_GLB_94 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_95_REG      (LP_CTL_GLB_RB_BASE + 0x19C) /* LP_CTL_GLB_95 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_96_REG      (LP_CTL_GLB_RB_BASE + 0x1A0) /* LP_CTL_GLB_96 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_97_REG      (LP_CTL_GLB_RB_BASE + 0x1A4) /* LP_CTL_GLB_97 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_98_REG      (LP_CTL_GLB_RB_BASE + 0x1A8) /* LP_CTL_GLB_98 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_99_REG      (LP_CTL_GLB_RB_BASE + 0x1AC) /* LP_CTL_GLB_99 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_100_REG     (LP_CTL_GLB_RB_BASE + 0x1B0) /* LP_CTL_GLB_100 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_101_REG     (LP_CTL_GLB_RB_BASE + 0x1B4) /* LP_CTL_GLB_101 */
+#define LP_CTL_GLB_RB_LP_CTL_GLB_102_REG     (LP_CTL_GLB_RB_BASE + 0x1B8) /* LP_CTL_GLB_102 */
+
+#endif // __LP_CTL_GLB_RB_REG_OFFSET_H__
